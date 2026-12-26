@@ -3,7 +3,7 @@
 
 python3 scripts/guard.py FILE KEY[,KEY] DATECOL MAXAGEDAYS ABS REL MAXCHANGED   (seven values per file, repeatable)
 ABS may set a limit of its own for a column: 30000,price=1.5. With blank=NAME in it, that column may lose values. With blanks=0, a column may be empty at the newest date. With step=1 a new
-row may always move by 1, however calm the column has been.
+row may always move by 1, however calm the column has been. With own=1 a new row is held against its own series, not all of them.
 Stops when a published row or value has gone, the newest date is not at least as late as before or is older than
 MAXAGEDAYS, more than MAXCHANGED values differ, or one differs by more than ABS and by more than the share REL.
 Stops too when a new row moves further from the row before it than twice the largest step (or 1.5 times the largest ratio)
@@ -49,10 +49,10 @@ for f, keys, dcol, age, ab, rel, limit in zip(*[iter(a)] * 7):
                 if v is None: continue
                 if (group(k), c) in prev: p = prev[group(k), c]; yield k, c, abs(v - p), max(v, p) / min(v, p) if min(v, p) > 0 else 1
                 prev[group(k), c] = v
-    top = {}
-    for k, c, s, q in steps(old): a, b = top.get(c, (0, 1)); top[c] = max(a, s), max(b, q)
+    top = {}; own = lambda k, c: (group(k), c) if 'own=1' in ab.split(',') else c   # own=1: against the same series only
+    for k, c, s, q in steps(old): a, b = top.get(own(k, c), (0, 1)); top[own(k, c)] = max(a, s), max(b, q)
     calm = float(dict(p.split('=') for p in ab.split(',')[1:]).get('step', 0))
-    for k, c, s, q in steps(new): assert k in old or s <= calm or (s <= 2 * top[c][0] and (q <= 1.5 * top[c][1] or s <= .5 * top[c][0])), (f, 'jump', k, c, new[k][c])
+    for k, c, s, q in steps(new): assert k in old or s <= calm or (s <= 2 * top[own(k, c)][0] and (q <= 1.5 * top[own(k, c)][1] or s <= .5 * top[own(k, c)][0])), (f, 'jump', k, c, new[k][c])
     def filled(t, d): return {c for r in t.values() if r[dcol] == d for c, v in r.items() if v != '' and f'blank={c}' not in ab.split(',')}
     assert 'blanks=0' in ab.split(',') or (a := filled(old, last(old))) <= (b := filled(new, last(new))), (f, 'column empty at the newest date', a - b)
     print(f, len(new), 'rows, newest', last(new), '| new', len(new) - len(old), '| revised', changed)

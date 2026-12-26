@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/build.py
-          python3 scripts/guard.py data/quarterly.csv quarter,country_code quarter 320 8,house_price_change_1_year_percent=12,rent_index=5,blank=house_price_note 0.08 5000
+          python3 scripts/guard.py data/quarterly.csv quarter,country_code quarter 320 8,house_price_change_1_year_percent=12,rent_index=5,step=12,own=1,blank=house_price_note 0.08 5000
       - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push
         run: |
