@@ -24,7 +24,7 @@ House prices in the EU are 69% higher than in 2015, while rents are 24% higher. 
 
 Eurostat, [House price index](https://doi.org/10.2908/PRC_HPI_Q) and [Harmonised index of consumer prices](https://doi.org/10.2908/PRC_HICP_MINR) (actual rentals for housing), retrieved 27 December 2026. Eurostat [allows reuse](https://ec.europa.eu/eurostat/help/copyright-notice), commercial or not, with credit; this dataset is CC BY 4.0. We joined the two and worked out the changes; Eurostat is not responsible for the result.
 
-See also [households spending over 40% of income on housing](https://datahub.io/core/housing-cost-overburden) and [home ownership in Europe](https://datahub.io/core/europe-home-ownership).
+See also [house prices by country worldwide](https://datahub.io/core/house-prices-global), [households spending over 40% of income on housing](https://datahub.io/core/housing-cost-overburden) and [home ownership in Europe](https://datahub.io/core/europe-home-ownership).
 
 ## Upkeep
 
