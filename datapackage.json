@@ -1,0 +1,676 @@
+{
+  "name": "europe-house-prices-and-rents",
+  "title": "House Prices and Rents by European Country, Quarterly",
+  "description": "House prices in the EU are 69% higher than in 2015, rents 24% higher. In Hungary homes cost almost four times as much; in Finland they cost less. House prices and rents in 29 European countries, every quarter since 2005, not adjusted for inflation.",
+  "keywords": [
+    "house prices Europe",
+    "house price index",
+    "rents Europe",
+    "rent index",
+    "housing market",
+    "Eurostat",
+    "house prices by country"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, House price index, quarterly (prc_hpi_q)",
+      "path": "https://doi.org/10.2908/PRC_HPI_Q"
+    },
+    {
+      "title": "Eurostat, Harmonised index of consumer prices, monthly index (prc_hicp_minr), actual rentals for housing",
+      "path": "https://doi.org/10.2908/PRC_HICP_MINR"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "maxLagDays": 320,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "quarterly": {
+          "key": [
+            "quarter",
+            "country_code"
+          ],
+          "dateField": "quarter",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "quarterly",
+      "path": "data/quarterly.csv",
+      "title": "House prices and rents by quarter and country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "date",
+            "description": "First day of the quarter."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter country code. EU27 is the European Union, EA21 the euro area with its 21 members."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area."
+          },
+          {
+            "name": "house_price_index",
+            "type": "number",
+            "description": "Price of homes bought by households, new and existing, land included. Index, average of 2015 = 100. Not adjusted for inflation."
+          },
+          {
+            "name": "house_price_change_1_year_percent",
+            "type": "number",
+            "description": "Change in the house price index from the same quarter a year before, in percent."
+          },
+          {
+            "name": "rent_index",
+            "type": "number",
+            "description": "Rents paid by tenants, from the consumer price index. Index, average of 2015 = 100, mean of the quarter's three months."
+          },
+          {
+            "name": "house_price_note",
+            "type": "string",
+            "description": "Eurostat's mark on the house price figure: estimate, provisional, break (not fully comparable with earlier) or definition differs."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "prices-and-rents",
+      "title": "House prices in the EU have risen 69% since 2015, rents 24%",
+      "description": "House prices and rents in the EU, average of 2015 = 100, first quarter of 2005 to second quarter of 2026. Not adjusted for inflation. The scale starts at 75.",
+      "resources": [
+        "quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "filter": "datum.country_code == 'EU27'"
+          },
+          {
+            "calculate": "isDate(datum.quarter) ? datum.quarter : toDate(datum.quarter + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.rent_index) && datum.rent_index !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.rent_index)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#8a909c"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Rents, 2015 = 100",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.house_price_index) && datum.house_price_index !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.house_price_index)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "House prices, 2015 = 100",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-04-01'"
+              },
+              {
+                "calculate": "toNumber(datum.house_price_index)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'House prices'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -8,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2022-04-01'"
+              },
+              {
+                "calculate": "toNumber(datum.rent_index)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Rents'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": 22
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.house_price_index)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.rent_index)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "2015 = 100",
+                  "tickCount": 5,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    75,
+                    175
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "since-2015",
+      "title": "Homes cost three times as much as in 2015 in Portugal, and less than in 2015 in Finland",
+      "description": "Change in house prices from the average of 2015 to the second quarter of 2026. Not adjusted for inflation. Turkey is left out: its figures stop in 2024.",
+      "resources": [
+        "quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 620,
+        "transform": [
+          {
+            "filter": "toString(datum.quarter) == '2026-04-01' || (isDate(datum.quarter) && utcFormat(datum.quarter,'%Y-%m-%d') == '2026-04-01')"
+          },
+          {
+            "filter": "datum.country_code != 'EA21'"
+          },
+          {
+            "calculate": "toNumber(datum.house_price_index)-100",
+            "as": "ch"
+          },
+          {
+            "calculate": "(datum.ch > 0 ? '+' : '−') + format(abs(datum.ch),'.0f') + '%'",
+            "as": "lab"
+          },
+          {
+            "calculate": "max(datum.ch,0)",
+            "as": "pos"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": [
+                  "Hungary",
+                  "Portugal",
+                  "Lithuania",
+                  "Bulgaria",
+                  "Iceland",
+                  "Czechia",
+                  "Croatia",
+                  "Estonia",
+                  "Slovenia",
+                  "Latvia",
+                  "Poland",
+                  "Slovakia",
+                  "Netherlands",
+                  "Ireland",
+                  "Spain",
+                  "Malta",
+                  "Romania",
+                  "Austria",
+                  "Norway",
+                  "European Union",
+                  "Luxembourg",
+                  "Denmark",
+                  "Cyprus",
+                  "Germany",
+                  "Belgium",
+                  "Sweden",
+                  "France",
+                  "Italy",
+                  "Finland"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 12,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "ch",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2015",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    -15,
+                    350
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'European Union'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "ch",
+                  "type": "quantitative",
+                  "title": "% change since 2015",
+                  "format": "+.0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": [
+                  "Hungary",
+                  "Portugal",
+                  "Lithuania",
+                  "Bulgaria",
+                  "Iceland",
+                  "Czechia",
+                  "Croatia",
+                  "Estonia",
+                  "Slovenia",
+                  "Latvia",
+                  "Poland",
+                  "Slovakia",
+                  "Netherlands",
+                  "Ireland",
+                  "Spain",
+                  "Malta",
+                  "Romania",
+                  "Austria",
+                  "Norway",
+                  "European Union",
+                  "Luxembourg",
+                  "Denmark",
+                  "Cyprus",
+                  "Germany",
+                  "Belgium",
+                  "Sweden",
+                  "France",
+                  "Italy",
+                  "Finland"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 12,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "pos",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2015",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    -15,
+                    350
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
