@@ -1,7 +1,7 @@
 {
   "name": "europe-house-prices-and-rents",
   "title": "House Prices and Rents by European Country, Quarterly",
-  "description": "House prices in the EU are 69% higher than in 2015, rents 24% higher. In Hungary homes cost almost four times as much; in Finland they cost less. House prices and rents in 29 European countries, every quarter since 2005, not adjusted for inflation.",
+  "description": "House prices in the EU are 69% higher than in 2015, rents 24% higher. In Hungary homes cost almost four times as much; in Finland they cost less. House prices and rents in 29 European countries, by quarter since 2005 or later, not adjusted for inflation.",
   "keywords": [
     "house prices Europe",
     "house price index",
@@ -88,7 +88,7 @@
           {
             "name": "rent_index",
             "type": "number",
-            "description": "Rents paid by tenants, from the consumer price index. Index, average of 2015 = 100, mean of the quarter's three months."
+            "description": "Rents paid by tenants, from the consumer price index. Index, average of 2015 = 100, mean of the quarter's three months. Iceland starts in January 2016, with that month as 100."
           },
           {
             "name": "house_price_note",
@@ -102,7 +102,7 @@
   "views": [
     {
       "name": "prices-and-rents",
-      "title": "House prices in the EU have risen 69% since 2015, rents 24%",
+      "title": "House prices in the EU rose 69% from 2015 to mid-2026, rents 24%",
       "description": "House prices and rents in the EU, average of 2015 = 100, first quarter of 2005 to second quarter of 2026. Not adjusted for inflation. The scale starts at 75.",
       "resources": [
         "quarterly"
@@ -180,7 +180,7 @@
                 {
                   "field": "d",
                   "type": "temporal",
-                  "title": "Month",
+                  "title": "Quarter from",
                   "format": "%B %Y"
                 },
                 {
@@ -238,7 +238,7 @@
                 {
                   "field": "d",
                   "type": "temporal",
-                  "title": "Month",
+                  "title": "Quarter from",
                   "format": "%B %Y"
                 },
                 {

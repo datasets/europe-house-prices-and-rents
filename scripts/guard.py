@@ -2,7 +2,7 @@
 """Compare freshly built CSVs with the published ones (git HEAD); stop the update if something looks wrong.
 
 python3 scripts/guard.py FILE KEY[,KEY] DATECOL MAXAGEDAYS ABS REL MAXCHANGED   (seven values per file, repeatable)
-ABS may set a limit of its own for a column: 30000,price=1.5. With blanks=0 in it, a column may be empty at the newest date. With step=1 a new
+ABS may set a limit of its own for a column: 30000,price=1.5. With blank=NAME in it, that column may lose values. With blanks=0, a column may be empty at the newest date. With step=1 a new
 row may always move by 1, however calm the column has been.
 Stops when a published row or value has gone, the newest date is not at least as late as before or is older than
 MAXAGEDAYS, more than MAXCHANGED values differ, or one differs by more than ABS and by more than the share REL.
@@ -31,7 +31,7 @@ for f, keys, dcol, age, ab, rel, limit in zip(*[iter(a)] * 7):
         for c, v in o.items():
             w = new[k][c]
             if v == w: continue
-            assert w != '', (f, 'published value now blank', k, c)
+            assert w != '' or f'blank={c}' in ab.split(','), (f, 'published value now blank', k, c)
             if v == '': continue
             changed += 1
             try: x, y = float(v), float(w)

@@ -1,11 +1,11 @@
-House prices in the EU are 69% higher than in 2015, while rents are 24% higher. This dataset holds both for 29 European countries, every quarter since 2005.
+House prices in the EU are 69% higher than in 2015, while rents are 24% higher. This dataset holds both for 29 European countries, by quarter since 2005, or since figures begin.
 
 ## What stands out
 
 - **Homes cost almost four times as much as in 2015 in Hungary**, and three times as much in Portugal. In Lithuania, Bulgaria, Iceland, Czechia and Croatia they cost more than two and a half times as much.
 - **Finland is the only country where homes cost less than in 2015.** Prices there are 14% below their 2022 peak.
-- **Germany and France haven't got back to 2022 either.** German prices are 8% below their peak that year, French prices 7%.
-- **Romania is the exception on rents.** They have risen more than house prices since 2015: 121% against 82%.
+- **Four more countries are still below their 2022 peak**: Luxembourg by 13%, Germany by 8%, France by 7% and Sweden by 2%.
+- **Rents have outrun house prices in two countries only**, Romania (121% against 82%) and Finland.
 
 ## Data
 
@@ -15,16 +15,18 @@ House prices in the EU are 69% higher than in 2015, while rents are 24% higher. 
 
 - **Nothing here is adjusted for inflation.** Part of every rise is money losing value, above all in Turkey.
 - **An index compares a country with itself.** It doesn't say where homes are dearest.
-- **Rents are what all tenants pay**, including those on old contracts and, in many countries, in social housing. Asking rents for new lets can rise much faster.
-- **Rents and prices come from two different surveys**, and rents are averaged over each quarter here.
-- **Some house price figures are provisional or estimated**; the last column says which. Turkey stops at the end of 2024.
+- **Rents are what tenants pay**, not what landlords ask for new lets, which can rise faster.
+- **Rents and prices come from two different sources**, and rents are averaged over each quarter here.
+- **Some house price figures are provisional or estimated**; the last column says which. It also marks breaks in the series (Bulgaria, Cyprus) and differing definitions (Turkey, and Norway to 2009). Rents carry no such marks here.
+- **Series start in different years.** Austria, Italy, Poland and Turkey start in 2010. Icelandic rents start in January 2016, with that month as 100. Turkey stops at the end of 2024.
+- **Greece and Switzerland are missing** from Eurostat's figures.
 - **The United Kingdom is left out**, since Eurostat's figures for it stop in 2020. See [UK house prices](https://datahub.io/core/house-prices-uk).
 
 ## Source and licence
 
 Eurostat, [House price index](https://doi.org/10.2908/PRC_HPI_Q) and [Harmonised index of consumer prices](https://doi.org/10.2908/PRC_HICP_MINR) (actual rentals for housing), retrieved 27 December 2026. Eurostat [allows reuse](https://ec.europa.eu/eurostat/help/copyright-notice), commercial or not, with credit; this dataset is CC BY 4.0. We joined the two and worked out the changes; Eurostat is not responsible for the result.
 
-See also [house prices by country worldwide](https://datahub.io/core/house-prices-global), [households spending over 40% of income on housing](https://datahub.io/core/housing-cost-overburden) and [home ownership in Europe](https://datahub.io/core/europe-home-ownership).
+For about 60 countries, a longer history and prices adjusted for inflation, but no rents, see [house prices by country worldwide](https://datahub.io/core/house-prices-global). See also [households spending over 40% of income on housing](https://datahub.io/core/housing-cost-overburden) and [home ownership in Europe](https://datahub.io/core/europe-home-ownership).
 
 ## Upkeep
 

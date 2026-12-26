@@ -13,7 +13,7 @@ Page: https://datahub.io/core/europe-house-prices-and-rents
 
 Hook: House prices in the EU are up 69% since 2015. Rents are up 24%.
 
-One line: House prices and rents in 29 European countries, every quarter since 2005.
+One line: House prices and rents in 29 European countries, by quarter since 2005 or later.
 
 Post (own channels):
 - House prices in the EU are 69% higher than in 2015, rents 24%. In Hungary homes cost almost four times as much. In Finland they cost less than they did then: https://datahub.io/core/europe-house-prices-and-rents
